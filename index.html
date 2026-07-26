@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atendimento é venda. Sempre. — Playbook de atendimento para estúdios de tatuagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0B;
+    --bg-card:#111113;
+    --bg-card-2:#151517;
+    --white:#F5F4F1;
+    --grey:#8C8880;
+    --grey-dim:#59564F;
+    --red:#E1402E;
+    --red-dim:#7A2A21;
+    --line: rgba(245,244,241,0.09);
+    --line-strong: rgba(245,244,241,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+
+  h1,h2,h3{
+    font-family:'Inter', sans-serif;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+    margin:0;
+    line-height:0.98;
+  }
+  p{color:var(--grey); margin:0;}
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1240px; margin:0 auto; padding:0 60px;}
+  @media (max-width:760px){ .wrap{padding:0 24px;} }
+
+  /* ---------------- header ---------------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,10,11,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1240px; margin:0 auto; padding:0 60px;
+    height:78px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  @media (max-width:760px){ .nav{padding:0 24px;} }
+  .brand{
+    font-size:20px; font-weight:900; letter-spacing:0.04em;
+  }
+  .brand span{color:var(--red);}
+  .navlinks{display:flex; gap:36px;}
+  .navlinks a{
+    font-size:12.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--grey); transition:color .2s;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--white);}
+  @media (max-width:840px){ .navlinks{display:none;} }
+
+  /* ---------------- hero ---------------- */
+  .hero{padding:110px 0 90px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:12px;
+    font-size:12.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--red); margin-bottom:34px;
+  }
+  .eyebrow .dash{width:26px; height:2px; background:var(--red); display:inline-block;}
+  .hero h1{font-size:clamp(40px, 6.4vw, 84px);}
+  .hero h1 .line2{color:var(--red);}
+  .hero-copy{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
+    margin-top:38px; flex-wrap:wrap;
+  }
+  .hero-copy p{max-width:34ch; font-size:16.5px;}
+
+  .stats-row{
+    display:flex; gap:64px; margin-top:70px; flex-wrap:wrap;
+    border-top:1px solid var(--line); padding-top:34px;
+  }
+  .stat .num{
+    font-size:44px; font-weight:900; letter-spacing:-0.01em;
+    display:flex; align-items:flex-start; gap:3px;
+  }
+  .stat .num .plus{color:var(--red); font-size:22px; margin-top:4px;}
+  .stat .label{font-size:13px; color:var(--grey); max-width:20ch; margin-top:6px;}
+
+  /* ---------------- section shell ---------------- */
+  section{padding:100px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .kicker{
+    font-size:12.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--red); margin-bottom:20px; display:block;
+  }
+  .sec-head h2{font-size:clamp(30px,4.6vw,52px); margin-bottom:22px;}
+  .sec-head p.lead{font-size:17px; max-width:56ch; color:var(--grey);}
+
+  /* ---------------- 5 sensações grid ---------------- */
+  .sense-grid{
+    display:grid; grid-template-columns:repeat(5,1fr);
+    border:1px solid var(--line); margin-top:60px;
+  }
+  @media (max-width:960px){ .sense-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .sense-grid{grid-template-columns:1fr;} }
+  .sense-item{
+    padding:34px 28px;
+    border-right:1px solid var(--line);
+  }
+  .sense-item:last-child{border-right:none;}
+  @media (max-width:960px){ .sense-item:nth-child(2n){border-right:none;} .sense-item{border-bottom:1px solid var(--line);} }
+  .sense-item .n{font-size:13px; color:var(--grey-dim); font-weight:700; margin-bottom:20px; display:block;}
+  .sense-item h4{font-size:17px; font-weight:800; text-transform:uppercase; letter-spacing:0.01em; margin-bottom:12px;}
+  .sense-item p{font-size:14px; line-height:1.55;}
+
+  /* ---------------- fluxo table ---------------- */
+  .flow-table{border:1px solid var(--line); margin-top:60px;}
+  .flow-row{
+    display:grid; grid-template-columns:84px 1fr 1px 1fr;
+    border-bottom:1px solid var(--line);
+  }
+  .flow-row:last-child{border-bottom:none;}
+  @media (max-width:820px){ .flow-row{grid-template-columns:1fr;} }
+  .flow-num{
+    display:flex; align-items:flex-start; justify-content:center;
+    padding-top:44px;
+    font-size:14px; font-weight:800; color:var(--red);
+  }
+  @media (max-width:820px){ .flow-num{padding:24px 28px 0; justify-content:flex-start;} }
+  .flow-col{padding:40px 44px;}
+  @media (max-width:820px){ .flow-col{padding:20px 28px 32px;} }
+  .flow-divider{background:var(--line);}
+  @media (max-width:820px){ .flow-divider{display:none;} }
+  .flow-col h4{font-size:19px; font-weight:800; text-transform:uppercase; margin-bottom:12px;}
+  .flow-col p{font-size:14.5px; max-width:42ch;}
+  .tag{
+    display:inline-block; margin-top:18px;
+    font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--red); border:1px solid var(--red-dim);
+    padding:7px 12px;
+  }
+  .flow-col.next{
+    display:flex; flex-direction:column; justify-content:center;
+    background:var(--bg-card);
+  }
+  .flow-col.next span{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--grey); font-weight:700;}
+  .flow-col.next a{color:var(--white); font-weight:800; font-size:15px; margin-top:8px; border-bottom:1px solid var(--red); width:fit-content;}
+
+  /* ---------------- scripts / tabs ---------------- */
+  .tabs{
+    display:flex; gap:40px; border-bottom:1px solid var(--line);
+    margin-top:56px; overflow-x:auto;
+  }
+  .tab-btn{
+    background:none; border:none; cursor:pointer;
+    font-family:'Inter'; font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--grey-dim);
+    padding:0 0 18px;
+    white-space:nowrap;
+    position:relative;
+  }
+  .tab-btn.active{color:var(--white);}
+  .tab-btn.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--red);
+  }
+  .tab-btn:focus-visible{outline:2px solid var(--red); outline-offset:4px;}
+
+  .tab-panel{display:none; padding-top:48px;}
+  .tab-panel.active{display:block;}
+  .chat-pair{
+    display:grid; grid-template-columns:1fr 1fr; gap:36px;
+  }
+  @media (max-width:820px){ .chat-pair{grid-template-columns:1fr;} }
+  .chat-block .cap{
+    font-size:13.5px; font-style:italic; color:var(--grey-dim); margin-bottom:16px;
+  }
+  .chat-block .cap.below{margin-top:16px; margin-bottom:0;}
+  .chat-card{
+    border:1px solid var(--line);
+    background:var(--bg-card);
+  }
+  .chat-head{
+    display:flex; align-items:center; gap:12px;
+    padding:20px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--red);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:14px; color:var(--white);
+    flex-shrink:0;
+  }
+  .chat-head .who b{display:block; font-size:14.5px; font-weight:700;}
+  .chat-head .who .status{font-size:12px; color:#4ADE80; display:flex; align-items:center; gap:5px; margin-top:2px;}
+  .chat-head .who .status::before{content:""; width:6px;height:6px;border-radius:50%;background:#4ADE80; display:inline-block;}
+  .chat-body{padding:24px 22px 28px; display:flex; flex-direction:column; gap:14px;}
+  .msg{max-width:86%; font-size:14.5px; line-height:1.5;}
+  .msg.lead{
+    align-self:flex-start;
+    background:var(--bg-card-2);
+    border:1px solid var(--line);
+    padding:12px 16px;
+    border-radius:2px 12px 12px 12px;
+  }
+  .msg.reply{
+    align-self:flex-end;
+    background:var(--red);
+    color:#FBEAE7;
+    padding:14px 18px;
+    border-radius:12px 2px 12px 12px;
+  }
+  .msg .time{display:block; font-size:11px; color:var(--grey-dim); margin-top:6px;}
+  .msg.reply .time{color:rgba(251,234,231,0.65); text-align:right;}
+
+  /* ---------------- objections ---------------- */
+  .obj-table{margin-top:56px; border-top:1px solid var(--line);}
+  .obj-row{
+    display:grid; grid-template-columns: 1fr 1.6fr; gap:40px;
+    padding:32px 0;
+    border-bottom:1px solid var(--line);
+  }
+  @media (max-width:760px){ .obj-row{grid-template-columns:1fr; gap:10px;} }
+  .obj-row .oq .lab{
+    font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey-dim);
+    display:block; margin-bottom:10px;
+  }
+  .obj-row .oq q{
+    font-style:italic; font-weight:700; font-size:19px; color:var(--white);
+    quotes:none;
+  }
+  .obj-row .oa p{font-size:15px; color:var(--grey); max-width:64ch;}
+
+  /* ---------------- follow-up timeline ---------------- */
+  .timeline{margin-top:56px; display:flex; flex-direction:column;}
+  .tl-item{
+    display:grid; grid-template-columns:120px 1fr; gap:36px;
+    padding:30px 0; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:700px){ .tl-item{grid-template-columns:1fr; gap:10px;} }
+  .tl-item:last-child{border-bottom:none;}
+  .tl-day{font-size:14px; font-weight:800; color:var(--red); text-transform:uppercase; letter-spacing:0.05em;}
+  .tl-body h4{font-size:16px; font-weight:800; text-transform:uppercase; margin-bottom:10px;}
+  .tl-body p{font-size:14.5px; max-width:60ch;}
+  .tl-body .msgline{
+    display:inline-block; margin-top:10px;
+    background:var(--bg-card); border:1px solid var(--line);
+    padding:10px 14px; font-size:13.5px; color:var(--white); font-style:italic;
+  }
+
+  /* ---------------- final cta ---------------- */
+  .final{text-align:left; padding:110px 0;}
+  .final-grid{display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap;}
+  .final h2{font-size:clamp(32px,5vw,58px); max-width:14ch;}
+  .btn{
+    display:inline-block; background:var(--red); color:var(--white);
+    font-weight:800; font-size:14px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:16px 30px; border:1px solid var(--red);
+    transition:background .2s, color .2s;
+  }
+  .btn:hover, .btn:focus-visible{background:transparent; color:var(--white);}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0;
+  }
+  .foot-row{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:var(--grey-dim);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">CALI<span>BRE</span></div>
+    <nav class="navlinks">
+      <a href="#principios">Princípios</a>
+      <a href="#fluxo">Fluxo</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#objecoes">Objeções</a>
+      <a href="#followup">Follow-up</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dash"></span>PLAYBOOK INTERNO · ATENDIMENTO TATTOO</span>
+    <h1>ATENDIMENTO<br><span class="line2">É VENDA. SEMPRE.</span></h1>
+
+    <div class="hero-copy">
+      <p>No nicho tattoo, quem manda a referência já quer tatuar. O que define se fecha é o atendimento — a forma como o preço chega até ele.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="num">40<span class="plus">+</span></div>
+        <div class="label">Mensagens testadas em atendimento real</div>
+      </div>
+      <div class="stat">
+        <div class="num">7</div>
+        <div class="label">Etapas no fluxo oficial de atendimento</div>
+      </div>
+      <div class="stat">
+        <div class="num">14</div>
+        <div class="label">Scripts prontos pra copiar e adaptar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">01 — Fundamentos</span>
+      <h2>5 sensações<br>inegociáveis</h2>
+      <p class="lead">Todo atendimento precisa transmitir estas cinco sensações — nessa ordem.</p>
+    </div>
+
+    <div class="sense-grid">
+      <div class="sense-item">
+        <span class="n">01</span>
+        <h4>Rapidez</h4>
+        <p>Se demorou, esfriou. Quem manda referência de madrugada quer resposta antes de dormir.</p>
+      </div>
+      <div class="sense-item">
+        <span class="n">02</span>
+        <h4>Confiança</h4>
+        <p>Biossegurança e portfólio antes do preço. O cliente precisa confiar no processo primeiro.</p>
+      </div>
+      <div class="sense-item">
+        <span class="n">03</span>
+        <h4>Clareza</h4>
+        <p>Sem rodeios. Cada mensagem com um propósito claro: entender, valorizar ou conduzir.</p>
+      </div>
+      <div class="sense-item">
+        <span class="n">04</span>
+        <h4>Direção</h4>
+        <p>Quem conduz a conversa, conduz o agendamento. Nunca espere o cliente puxar o próximo passo.</p>
+      </div>
+      <div class="sense-item">
+        <span class="n">05</span>
+        <h4>Desejo</h4>
+        <p>Não basta o desenho bonito. O cliente precisa sentir que aquele é o projeto certo, com o artista certo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fluxo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">02 — Fluxo</span>
+      <h2>O fluxo oficial</h2>
+      <p class="lead">Sete etapas. Nessa ordem. Sem pular nenhuma.</p>
+    </div>
+
+    <div class="flow-table">
+      <div class="flow-row">
+        <div class="flow-num">01</div>
+        <div class="flow-col">
+          <h4>Recepção</h4>
+          <p>Acolha e elogie a escolha antes de qualquer número. Nunca responda preço primeiro.</p>
+          <span class="tag">&lt; 2 minutos</span>
+        </div>
+        <div class="flow-divider"></div>
+        <div class="flow-col">
+          <h4>Descoberta</h4>
+          <p>Entenda a história antes de orçar: primeira tattoo, tamanho, local, significado.</p>
+          <span class="tag">Nunca pule esta etapa</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">02</div>
+        <div class="flow-col">
+          <h4>Autoridade</h4>
+          <p>Mostre conhecimento técnico: por que a arte original melhora o resultado final.</p>
+          <span class="tag">Prioridade: confiança</span>
+        </div>
+        <div class="flow-divider"></div>
+        <div class="flow-col">
+          <h4>Valorização</h4>
+          <p>Explique processo, tempo e cuidado antes de falar em investimento. Preço sempre com contexto.</p>
+          <span class="tag">Projeto + valor + segurança</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">03</div>
+        <div class="flow-col">
+          <h4>Investimento</h4>
+          <p>Apresente o preço como consequência do projeto, nunca como número solto.</p>
+          <span class="tag">Preço sempre com contexto</span>
+        </div>
+        <div class="flow-divider"></div>
+        <div class="flow-col">
+          <h4>Segurança</h4>
+          <p>Tinta de procedência, biossegurança em cada etapa e acompanhamento durante a cicatrização.</p>
+          <span class="tag">Biossegurança + acompanhamento</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">04</div>
+        <div class="flow-col">
+          <h4>Fechamento</h4>
+          <p>Nunca "qualquer coisa me chama". Ofereça horário, crie urgência real e conduza até o agendamento.</p>
+          <span class="tag">Conduza até o agendamento</span>
+        </div>
+        <div class="flow-divider"></div>
+        <div class="flow-col next">
+          <span>Quer ver como soa</span>
+          <a href="#scripts">Ir para os scripts prontos →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scripts">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">03 — Scripts</span>
+      <h2>Como soa<br>na prática</h2>
+      <p class="lead">Modelos prontos no formato real de conversa. Copie, adapte o mínimo e envie.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Etapas do script">
+      <button class="tab-btn active" data-tab="abertura">Abertura</button>
+      <button class="tab-btn" data-tab="descoberta">Descoberta</button>
+      <button class="tab-btn" data-tab="autoridade">Autoridade</button>
+      <button class="tab-btn" data-tab="investimento">Investimento</button>
+      <button class="tab-btn" data-tab="fechamento">Fechamento</button>
+    </div>
+
+    <div class="tab-panel active" data-panel="abertura">
+      <div class="chat-pair">
+        <div class="chat-block">
+          <p class="cap">Abertura padrão — leve, humana, já puxa intenção.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">L</div>
+              <div class="who"><b>Lead — Instagram</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Oi, vi a postagem dessa rosa, quanto fica?<span class="time">14:32</span></div>
+              <div class="msg reply">Fala! Tudo certo? Ficou linda essa referência 🌹 Me conta, é pra esse braço mesmo?<span class="time">14:32 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Conexão direta com a postagem — abre margem consultiva.</p>
+        </div>
+
+        <div class="chat-block">
+          <p class="cap">Abertura premium — tom refinado, já qualifica na abertura.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">M</div>
+              <div class="who"><b>Lead — WhatsApp</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Boa tarde, queria orçar uma tattoo<span class="time">16:10</span></div>
+              <div class="msg reply">Boa tarde! Vai ser um prazer te ajudar ✨ Me conta: já tem a arte definida ou quer que eu desenhe algo exclusivo pra você?<span class="time">16:10 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Abertura para arte autoral — já sugere um projeto maior.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="descoberta">
+      <div class="chat-pair">
+        <div class="chat-block">
+          <p class="cap">Descoberta — primeira tattoo, entender o contexto antes de orçar.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">A</div>
+              <div class="who"><b>Lead — Instagram</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">É pra fazer no braço mesmo<span class="time">10:05</span></div>
+              <div class="msg reply">Show! Já é sua primeira tattoo ou já tem outras? E esse desenho tem algum significado especial pra ti?<span class="time">10:05 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">A pergunta de significado tira o atendimento do modo "orçamento".</p>
+        </div>
+
+        <div class="chat-block">
+          <p class="cap">Descoberta — tattoo pequena, entender local e visibilidade.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">R</div>
+              <div class="who"><b>Lead — WhatsApp</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Quero uma tattoo pequena, bem discreta<span class="time">09:22</span></div>
+              <div class="msg reply">Perfeito. Me conta: é pra um local mais visível ou algo mais reservado? Isso muda bastante o traço e o acabamento.<span class="time">09:22 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Pergunta técnica que já demonstra conhecimento de execução.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="autoridade">
+      <div class="chat-pair">
+        <div class="chat-block">
+          <p class="cap">Autoridade — arte encontrada na internet, sem alta resolução.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">P</div>
+              <div class="who"><b>Lead — Instagram</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Achei essa imagem no Pinterest<span class="time">18:40</span></div>
+              <div class="msg reply">Essa referência ficou ótima! Tenho essa arte original em alta resolução, então consigo puxar muito mais detalhe do que essa imagem — o resultado envelhece bem melhor na pele.<span class="time">18:40 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Mesma informação do orçamento comum, muito mais valor percebido.</p>
+        </div>
+
+        <div class="chat-block">
+          <p class="cap">Autoridade — cliente pergunta sobre personalização.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">V</div>
+              <div class="who"><b>Lead — WhatsApp</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Vocês desenham personalizado?<span class="time">11:15</span></div>
+              <div class="msg reply">Sempre! Trabalhamos com arte exclusiva. Ajusto essa referência pro seu corpo e pro seu estilo antes de fechar o traço final.<span class="time">11:15 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Posiciona o estúdio como autoral, não como "copiador de imagem".</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="investimento">
+      <div class="chat-pair">
+        <div class="chat-block">
+          <p class="cap">Investimento — projeto único, preço com contexto.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">C</div>
+              <div class="who"><b>Lead — Instagram</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Quanto fica então?<span class="time">15:02</span></div>
+              <div class="msg reply">Pra fazer exatamente nesse tamanho, com esse nível de detalhe e acabamento, o investimento fica em R$760.<span class="time">15:02 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Nunca "760 reais" solto — sempre amarrado ao que foi combinado antes.</p>
+        </div>
+
+        <div class="chat-block">
+          <p class="cap">Investimento — projeto grande, faixa de preço justificada.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">J</div>
+              <div class="who"><b>Lead — WhatsApp</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">E um fechamento de braço, quanto sai?<span class="time">20:18</span></div>
+              <div class="msg reply">Fechamento a gente costuma dividir em 3 ou 4 sessões pra cicatrização ficar perfeita. O investimento fica entre R$1.800 e R$2.150, dependendo dos detalhes que definirmos.<span class="time">20:18 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">A faixa de preço só assusta quando ninguém explica o porquê dela.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="fechamento">
+      <div class="chat-pair">
+        <div class="chat-block">
+          <p class="cap">Fechamento — objeção de tempo, sem deixar a conversa morrer.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">D</div>
+              <div class="who"><b>Lead — Instagram</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Vou pensar, te chamo<span class="time">17:55</span></div>
+              <div class="msg reply">Claro! Enquanto isso separo uns ajustes nessa arte pra deixar ainda mais exclusiva pra você, sem compromisso.<span class="time">17:55 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Continua gerando valor mesmo sem resposta imediata.</p>
+        </div>
+
+        <div class="chat-block">
+          <p class="cap">Fechamento — cliente decidido, conduzir até a agenda.</p>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="avatar">F</div>
+              <div class="who"><b>Lead — WhatsApp</b><span class="status">online agora</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="msg lead">Fechado, quero marcar<span class="time">13:40</span></div>
+              <div class="msg reply">Show! Tenho horário essa semana e semana que vem. Te separo um horário agora e já confirmo os detalhes por aqui?<span class="time">13:40 ✓✓</span></div>
+            </div>
+          </div>
+          <p class="cap below">Nunca "qualquer coisa me chama" — sempre uma ação concreta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="objecoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">04 — Objeções</span>
+      <h2>Toda objeção é<br>sinal de interesse</h2>
+      <p class="lead">Quem objeta quer tatuar — só ainda não se convenceu. Sua resposta decide se o agendamento avança ou morre.</p>
+    </div>
+
+    <div class="obj-table">
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"Dói muito?"</q></div>
+        <div class="oa"><p>Depende bastante do local e da sua sensibilidade, mas a maioria descreve como um incômodo suportável, não uma dor forte. A gente ajusta o ritmo da sessão pro seu conforto o tempo todo.</p></div>
+      </div>
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"Vou pensar..."</q></div>
+        <div class="oa"><p>Claro, é uma decisão importante. Pra eu te ajudar melhor: é mais a questão do valor, do desenho ou você quer comparar com outro estúdio antes?</p></div>
+      </div>
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"Achei mais barato em outro lugar"</q></div>
+        <div class="oa"><p>Faz sentido comparar. Numa tattoo não é só o preço — é biossegurança, procedência da tinta e acompanhamento no pós. É onde a gente faz a diferença no resultado final.</p></div>
+      </div>
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"Quanto tempo demora pra cicatrizar?"</q></div>
+        <div class="oa"><p>Em geral entre 2 e 4 semanas pra pele fechar, e alguns meses até a cor assentar de vez. Te passo um guia completo de cuidados assim que terminarmos a sessão.</p></div>
+      </div>
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"Posso parcelar?"</q></div>
+        <div class="oa"><p>Sim, conseguimos dividir o investimento — principalmente em projetos maiores, como fechamentos. Te explico as opções assim que definirmos o tamanho final.</p></div>
+      </div>
+      <div class="obj-row">
+        <div class="oq"><span class="lab">Objeção</span><q>"É minha primeira vez, tenho medo"</q></div>
+        <div class="oa"><p>Super normal sentir isso. Explico cada etapa antes de começar e você pode pedir pra pausar a qualquer momento. A maioria dos nossos clientes de primeira viagem relaxa já nos primeiros minutos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="followup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">05 — Follow-up</span>
+      <h2>A conversa não<br>morre sozinha</h2>
+      <p class="lead">Se o cliente some depois do orçamento, existe uma sequência — nunca cobrança, sempre valor.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-day">Dia 1</div>
+        <div class="tl-body">
+          <h4>Reforço de valor</h4>
+          <p>Envie algo que a conversa ainda não tinha — não repita o preço.</p>
+          <span class="msgline">"Separei uns ajustes na sua referência, quando quiser te mostro 🙂"</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Dia 3</div>
+        <div class="tl-body">
+          <h4>Prova social</h4>
+          <p>Mostre um resultado parecido com o que o cliente pediu, sem parecer venda forçada.</p>
+          <span class="msgline">"Acabei de terminar uma tattoo parecida com a sua ideia, posso te mandar o resultado?"</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Dia 7</div>
+        <div class="tl-body">
+          <h4>Urgência real</h4>
+          <p>Só use se for verdade — agenda apertando é motivo legítimo pra retomar contato.</p>
+          <span class="msgline">"To fechando a agenda do mês, ainda tenho um horário se quiser garantir o seu projeto."</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-grid">
+    <h2>O preço nunca é o problema. O contexto é.</h2>
+    <a href="#fluxo" class="btn">Revisar o fluxo oficial</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>CALIBRE — playbook interno de atendimento</span>
+    <span>Baseado no atendimento via WhatsApp e Instagram</span>
+  </div>
+</footer>
+
+<script>
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      document.querySelector('.tab-panel[data-panel="'+btn.dataset.tab+'"]').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
